@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Mermuys · restplaat</title>
+<style>
+  :root { --ink:#1d1d1b; --sub:#6b6b66; --lijn:#e2e0da; --bg:#f6f5f2; --oranje:#e07b24; --kaart:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--ink); color:#fff; padding:12px 16px; display:flex; align-items:center; gap:12px; }
+  header .merk { font-weight:800; letter-spacing:.08em; font-size:14px; }
+  header .proj { margin-left:auto; font-size:13px; opacity:.8; }
+  .kop { padding:16px 16px 4px; }
+  h1 { font-size:30px; margin:0; letter-spacing:.02em; }
+  .sub { color:var(--sub); font-size:14px; }
+  .status { margin:12px; border-radius:10px; padding:14px; font-weight:700; font-size:16px; }
+  .status.ok { background:#e5f3e8; color:#1f6a33; }
+  .status.info { background:#e7eef8; color:#24508a; }
+  .status.let { background:#fdf1e5; color:#8a4b12; }
+  .status.grijs { background:#ecebe6; color:var(--sub); }
+  .kaart { background:var(--kaart); margin:12px; border-radius:10px; padding:12px 14px; border:1px solid var(--lijn); }
+  .kaart h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--sub); margin:0 0 8px; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0; }
+  dt { color:var(--sub); } dd { margin:0; font-weight:600; }
+  svg { width:100%; height:auto; display:block; margin-top:6px; }
+  .leeg { padding:40px 20px; text-align:center; color:var(--sub); }
+  footer { text-align:center; color:var(--sub); font-size:11px; padding:16px; }
+</style>
+</head>
+<body>
+<header><div class="merk">MERMUYS</div><div class="proj">restplaat</div></header>
+<div id="inhoud"></div>
+<footer id="voet"></footer>
+<script>
+const DATA = {"resten":{"R0002":{"nr":"R0002","mat":"Mel_Wit_8","L":"2195","B":"2050","status":"Niet meer in het rek","kl":"grijs","plaats":"","uit":"26309","datum":"18/12/2026","verval":"","nerf":""}},"bijgewerkt":"21/12/2026 11:33"};
+const $ = id => document.getElementById(id);
+function el(tag, cls, tekst) { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; }
+function toon() {
+  const nr = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+  const r = DATA && DATA.resten[nr];
+  const box = $('inhoud'); box.textContent = '';
+  if (!r) {
+    box.appendChild(el('div', 'leeg', nr ? 'Restplaat ' + nr + ' staat niet (meer) in het register.' : 'Scan de QR-code op het etiket van een restplaat.'));
+    return;
+  }
+  const kop = el('div', 'kop'); kop.appendChild(el('h1', '', r.nr)); kop.appendChild(el('div', 'sub', r.mat)); box.appendChild(kop);
+  box.appendChild(el('div', 'status ' + r.kl, r.status));
+  const k = el('div', 'kaart'); k.appendChild(el('h2', '', 'Restplaat'));
+  const dl = el('dl');
+  const rij = (a, b) => { if (b) { dl.appendChild(el('dt', '', a)); dl.appendChild(el('dd', '', b)); } };
+  rij('Maat', r.L + ' × ' + r.B + ' mm');
+  rij('Materiaal', r.mat);
+  rij('Nerf', r.nerf);
+  rij('Plaats', r.plaats);
+  rij('Uit', r.uit ? (/^\d+$/.test(r.uit) ? 'project ' + r.uit : r.uit) : '');
+  rij('Datum', r.datum);
+  rij('Vervalt', r.verval);
+  k.appendChild(dl);
+  // plaat op schaal, L horizontaal
+  const L = parseFloat(r.L) || 1, B = parseFloat(r.B) || 1, w = 300, h = Math.max(30, Math.min(220, w * B / L));
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
+  s.setAttribute('viewBox', '-4 -4 ' + (w + 8) + ' ' + (h + 26));
+  const re = document.createElementNS(ns, 'rect');
+  re.setAttribute('width', w); re.setAttribute('height', h); re.setAttribute('fill', '#efe9dd'); re.setAttribute('stroke', '#1d1d1b'); re.setAttribute('stroke-width', '1.5');
+  s.appendChild(re);
+  if (r.nerf) for (let y = 8; y < h; y += 9) {
+    const l = document.createElementNS(ns, 'line');
+    l.setAttribute('x1', 6); l.setAttribute('x2', w - 6); l.setAttribute('y1', y); l.setAttribute('y2', y); l.setAttribute('stroke', '#b08a5a'); l.setAttribute('stroke-width', '.8');
+    s.appendChild(l);
+  }
+  const t = document.createElementNS(ns, 'text');
+  t.setAttribute('x', w / 2); t.setAttribute('y', h + 18); t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '13'); t.setAttribute('fill', '#6b6b66');
+  t.textContent = 'L ' + r.L + ' mm (plaatrichting)';
+  s.appendChild(t);
+  k.appendChild(s);
+  box.appendChild(k);
+  document.title = 'Mermuys · ' + r.nr;
+}
+$('voet').textContent = DATA ? 'Restplatenregister bijgewerkt ' + DATA.bijgewerkt : '';
+window.addEventListener('hashchange', toon);
+toon();
+</script>
+</body>
+</html>
