@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Mermuys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+  :root { --inkt:#22201d; --stil:#625e58; --bank:#ecedeb; --oranje:#ff7f00; --wit:#fff; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; } [hidden] { display:none !important; }
+  html { -webkit-text-size-adjust:100%; } body { margin:0; background:var(--wit); color:var(--inkt); font:17px/1.5 "Schibsted Grotesk",system-ui,-apple-system,sans-serif; } body.vast { overflow:hidden; }
+  main { max-width:1040px; margin:0 auto; padding:0 0 max(40px,env(safe-area-inset-bottom)); } .tekst { padding:0 20px; }
+  .merk { font-weight:700; font-size:19px; padding:18px 20px 0; } h1 { font-size:clamp(33px,8.6vw,56px); line-height:1.04; letter-spacing:-.025em; font-weight:700; margin:22px 0 10px; text-wrap:balance; } h2 { font-size:clamp(24px,5.6vw,34px); line-height:1.12; letter-spacing:-.015em; margin:0 0 8px; } p { margin:0 0 14px; max-width:58ch; } .stil { color:var(--stil); font-size:15px; }
+  section { margin-top:52px; } button, .knop { font:inherit; font-weight:700; border:0; border-radius:6px; padding:15px 20px; background:var(--oranje); color:#1b1206; cursor:pointer; text-decoration:none; display:inline-block; } button:disabled { opacity:.5; } :focus-visible { outline:3px solid var(--inkt); outline-offset:3px; }
+  /* nu en straks */
+  #schuif { position:relative; overflow:hidden; background:var(--bank); --x:50%; margin-top:20px; user-select:none; -webkit-user-select:none; } #schuif img { display:block; width:100%; pointer-events:none; } #schuif #nu { position:absolute; inset:0; height:100%; clip-path:inset(0 calc(100% - var(--x)) 0 0); }
+  #schuif input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y; } #greep { position:absolute; top:0; bottom:0; left:var(--x); width:3px; margin-left:-1.5px; background:var(--oranje); pointer-events:none; } #greep::after { content:''; position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px; border-radius:50%; background:var(--oranje) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath d='M20 17l-9 9 9 9M32 17l9 9-9 9' fill='none' stroke='%231b1206' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } #schuif input:focus-visible ~ #greep { outline:3px solid var(--inkt); outline-offset:2px; }
+  .vlag { position:absolute; bottom:12px; background:rgba(27,18,6,.78); color:#fff; font-size:15px; font-weight:500; padding:4px 11px; border-radius:4px; pointer-events:none; } .vlag.l { left:12px; } .vlag.r { right:12px; }
+  #kies { display:flex; gap:8px; overflow-x:auto; padding:10px 20px 0; } #kies button { flex:0 0 92px; height:68px; padding:0; border-radius:4px; background:var(--bank) center/cover; outline-offset:2px; } #kies button[aria-current=true] { box-shadow:0 0 0 3px var(--oranje); }
+  #rondkijken { position:relative; } #rond { display:block; width:100%; height:min(118vw,72vh); max-height:680px; background:var(--bank); touch-action:pan-y; cursor:grab; }
+  #zelf { background:var(--inkt); color:#fff; padding:34px 20px 36px; } #zelf .stil { color:#cfcac3; } #zelf ol { padding-left:22px; margin:0 0 20px; max-width:52ch; } #zelf li { margin:6px 0; } #zelf :focus-visible { outline-color:#fff; }
+  footer { margin-top:56px; padding:0 20px; } footer a { color:inherit; }
+  /* camera */
+  #cam { position:fixed; inset:0; z-index:5; background:#000; } #beeld { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #melding { position:absolute; left:50%; top:max(16px,env(safe-area-inset-top)); transform:translateX(-50%); width:max-content; max-width:calc(100% - 32px); background:rgba(27,18,6,.84); color:#fff; border-radius:6px; padding:10px 16px; text-align:center; font-size:16px; } #melding small { display:block; opacity:.8; font-size:14px; }
+  #knoppen { position:absolute; left:0; right:0; bottom:max(16px,env(safe-area-inset-bottom)); display:flex; gap:8px; justify-content:center; padding:0 10px; flex-wrap:wrap; } #knoppen button { background:rgba(255,255,255,.94); color:var(--inkt); padding:13px 14px; font-size:16px; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action:manipulation; } #knoppen #zoom { background:var(--oranje); min-width:62px; }
+  #meet { position:absolute; left:8px; bottom:150px; color:#fff; font:12px/1.35 ui-monospace,monospace; background:rgba(0,0,0,.6); padding:6px 8px; white-space:pre; }
+  #fout { background:#fff1e0; color:var(--inkt); border-left:5px solid var(--oranje); padding:12px 14px; margin:0 0 16px; font-size:16px; } #wacht { min-height:70vh; display:grid; place-content:center; padding:20px; text-align:center; }
+  @media (min-width:760px) { .merk,.tekst,footer { padding-left:0; padding-right:0; } main { padding-left:28px; padding-right:28px; } #kies { padding-left:0; } #zelf { padding:44px; } }
+</style></head><body>
+<div id="wacht"><p id="wachttekst">Even laden…</p></div>
+<main id="blad" hidden>
+  <div class="merk">Mermuys</div>
+  <div class="tekst"><h1 id="kop"></h1><p id="intro"></p></div>
+  <div id="fotos" hidden>
+    <div id="schuif"><img id="straks" alt=""><img id="nu" alt=""><input id="regel" type="range" min="0" max="100" value="50" step="1" aria-label="Schuif tussen nu en straks"><div id="greep"></div><span class="vlag l">Nu</span><span class="vlag r">Straks</span></div>
+    <div id="kies"></div>
+  </div>
+  <section id="zelf" hidden>
+    <h2>Kijk door je eigen camera</h2>
+    <p id="zelftekst"></p>
+    <ol><li>Laat de stickers in de kamer hangen en doe het licht aan.</li><li>Ga zo ver mogelijk achteruit staan.</li><li>Richt je gsm rustig op twee stickers tegelijk.</li></ol>
+    <div id="fout" hidden role="alert"></div>
+    <button id="begin">Start de camera</button>
+    <p class="stil" style="margin-top:14px">Je gsm vraagt of deze pagina de camera mag gebruiken. De beelden blijven op je gsm. De plaats klopt op enkele centimeters.</p>
+  </section>
+  <section id="driedee" hidden><div class="tekst"><h2>Bekijk het rondom</h2><p>Sleep met je vinger naar links of rechts. Met twee vingers kom je dichterbij.</p></div><div id="rondkijken"><canvas id="rond" tabindex="0" aria-label="3D-beeld, draai met de pijltjestoetsen"></canvas></div></section>
+  <footer><h2>Iets anders in gedachten?</h2><p>Een andere kleur, een lade meer of een vraag: laat het ons weten.<br><a href="tel:+32497455173">0497 45 51 73</a> of <a href="mailto:info@mermuys.be">info@mermuys.be</a></p><p class="stil">Mermuys, Vlamingveld 63, 8490 Jabbeke. De beelden zijn een voorstelling: kleine verschillen in kleur en maat blijven mogelijk.</p><p class="stil" id="geldig"></p></footer>
+</main>
+<div id="cam" hidden><canvas id="beeld"></canvas><div id="melding" role="status" hidden></div><div id="meet" hidden></div>
+  <div id="knoppen"><button id="zoom" hidden>0,5x</button><button id="zonder">Hou in: zonder</button><button id="foto">Foto</button><button id="stop">Stop</button></div></div>
+<script>
+// Volgt de stand van de camera in de kamer: stickers (vaste plaats uit de opmeting) + gewone beeldpunten op muren en vloer als houvast.
+// Volg.start(cv, kamer) ; Volg.stap(bron, w, h) -> { ok, R, t, f, k1, k2, n, wit, ... }
+// kamer = { st: { nr: [4 hoekpunten] }, muren: [[x1,y1,x2,y2,z0,z1]], vlakken: [[nx,ny,nz,k, (x0,y0,z0,x1,y1,z1)]] } in mm, z omhoog.
+// Beeld: x = X/Z, r2 = x2+y2, u = f x (1 + k1 r2 + k2 r4) + W/2. f, k1 en k2 van de gsm-camera worden onderweg geleerd (vaste standpunten samen vereffend).
+const Volg = (() => {
+  let K, S = {}, det, detK, cv_, W = 0, H = 0, cnv, ctx, hc, hx, g = null, hv = null, hVorig = null;
+  let stand = null, lens = null, soort = 'gewoon', standp = [], pt = [], mis = 0, wit = null, nr = 0, zoekF = 0, slecht = 0, zw = null, zwTeken = 0, zwGoed = 0, vorige = null;
+  const LANG = 1920, HALF = 2, START = { gewoon: .8, breed: .47 };
+  const kruis = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], len = a => Math.hypot(...a), een = a => { const l = len(a) || 1; return a.map(x => x / l); }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const mv = (R, v) => [R[0] * v[0] + R[1] * v[1] + R[2] * v[2], R[3] * v[0] + R[4] * v[1] + R[5] * v[2], R[6] * v[0] + R[7] * v[1] + R[8] * v[2]], tmv = (R, v) => [R[0] * v[0] + R[3] * v[1] + R[6] * v[2], R[1] * v[0] + R[4] * v[1] + R[7] * v[2], R[2] * v[0] + R[5] * v[1] + R[8] * v[2]];
+  const mm = (A, B) => { const r = new Array(9); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r[3 * i + j] = A[3 * i] * B[j] + A[3 * i + 1] * B[3 + j] + A[3 * i + 2] * B[6 + j]; return r; }, tr = R => [R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]];
+  function rot(w) { const a = len(w); if (a < 1e-12) return [1, -w[2], w[1], w[2], 1, -w[0], -w[1], w[0], 1]; const [x, y, z] = w.map(q => q / a), c = Math.cos(a), s = Math.sin(a), k = 1 - c; return [c + x * x * k, x * y * k - z * s, x * z * k + y * s, y * x * k + z * s, c + y * y * k, y * z * k - x * s, z * x * k - y * s, z * y * k + x * s, c + z * z * k]; }
+  const draai = R => { const c = Math.max(-1, Math.min(1, (R[0] + R[4] + R[8] - 1) / 2)), a = Math.acos(c); if (a < 1e-9) return [0, 0, 0]; const s = a / (2 * Math.sin(a)); return [(R[7] - R[5]) * s, (R[2] - R[6]) * s, (R[3] - R[1]) * s]; };
+  function los(A, b, n) {
+    for (let i = 0; i < n; i++) { let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r * n + i]) > Math.abs(A[p * n + i])) p = r; if (Math.abs(A[p * n + i]) < 1e-12) return null; if (p !== i) { for (let k = 0; k < n; k++) { const q = A[i * n + k]; A[i * n + k] = A[p * n + k]; A[p * n + k] = q; } const q = b[i]; b[i] = b[p]; b[p] = q; }
+      for (let r = i + 1; r < n; r++) { const m = A[r * n + i] / A[i * n + i]; if (!m) continue; for (let k = i; k < n; k++) A[r * n + k] -= m * A[i * n + k]; b[r] -= m * b[i]; } }
+    const x = new Array(n); for (let i = n - 1; i >= 0; i--) { let s = b[i]; for (let k = i + 1; k < n; k++) s -= A[i * n + k] * x[k]; x[i] = s / A[i * n + i]; } return x;
+  }
+  function start(cv, kamer) {
+    cv_ = cv; K = kamer; const d = cv.getPredefinedDictionary(cv.DICT_5X5_250), r = new cv.aruco_RefineParameters(10, 3, true);
+    const maak = (min, max) => { const p = new cv.aruco_DetectorParameters(); try { p.cornerRefinementMethod = 1; p.minMarkerPerimeterRate = min; if (max) p.adaptiveThreshWinSizeMax = max; } catch (e) {} return new cv.aruco_ArucoDetector(d, p, r); };
+    det = maak(.02); detK = maak(.12, 33); S = {};
+    for (const s in K.st) { const c = K.st[s], m = [0, 1, 2].map(i => (c[0][i] + c[1][i] + c[2][i] + c[3][i]) / 4), u = c[1].map((v, i) => v - c[0][i]), v = c[0].map((q, i) => q - c[3][i]); S[s] = { c, m, n: een(kruis(u, v)), u: een(u) }; }
+    cnv = document.createElement('canvas'); ctx = cnv.getContext('2d', { willReadFrequently: true }); hc = document.createElement('canvas'); hx = hc.getContext('2d', { willReadFrequently: true });
+  }
+  // ---------- lens ----------
+  const vers = (x, y, l) => { const r = x * x + y * y; return 1 + r * (l.k1 + r * l.k2); };
+  function recht(u, v, l) { const x = (u - W / 2) / l.f, y = (v - H / 2) / l.f, rd = Math.hypot(x, y); if (rd < 1e-9) return [x, y]; let r = rd; for (let i = 0; i < 6; i++) { const q = r * r, F = r * (1 + q * (l.k1 + q * l.k2)) - rd, d = 1 + q * (3 * l.k1 + 5 * q * l.k2); r -= F / Math.max(.2, d); } return [x * r / rd, y * r / rd]; }
+  const nieuweLens = () => ({ f: START[soort] * Math.max(W, H), k1: 0, k2: 0, geleerd: 0 });
+  function beeld(X, st, l) { const Y = mv(st.R, X); Y[0] += st.t[0]; Y[1] += st.t[1]; Y[2] += st.t[2]; if (Y[2] < 50) return null; const x = Y[0] / Y[2], y = Y[1] / Y[2]; if (x * x + y * y > 3) return null; const d = vers(x, y, l) * l.f; return [x * d + W / 2, y * d + H / 2, Y[2]]; }
+  const oog = st => tmv(st.R, st.t.map(x => -x));
+  /** straal door een beeldpunt -> punt op muur of vlak (of null) */
+  function kamerpunt(u, v, st) {
+    const o = oog(st), [x, y] = recht(u, v, lens), d = tmv(st.R, [x, y, 1]); let b = 1e9;
+    for (const m of K.muren || []) { const ex = m[2] - m[0], ey = m[3] - m[1], L = Math.hypot(ex, ey), n = [ey / L, -ex / L], q = n[0] * d[0] + n[1] * d[1]; if (Math.abs(q) < 1e-6) continue; const s = (n[0] * (m[0] - o[0]) + n[1] * (m[1] - o[1])) / q; if (s < 100 || s > b) continue; const px = o[0] + s * d[0], py = o[1] + s * d[1], a = ((px - m[0]) * ex + (py - m[1]) * ey) / L, z = o[2] + s * d[2]; if (a < -60 || a > L + 60 || z < m[4] - 60 || z > m[5] + 60) continue; b = s; }
+    for (const p of K.vlakken || []) { const q = p[0] * d[0] + p[1] * d[1] + p[2] * d[2]; if (Math.abs(q) < 1e-6) continue; const s = (p[3] - p[0] * o[0] - p[1] * o[1] - p[2] * o[2]) / q; if (s < 100 || s > b) continue; if (p.length > 4) { let uit = false; for (let i = 0; i < 3; i++) { const w = o[i] + s * d[i]; if (w < p[4 + i] - 60 || w > p[7 + i] + 60) uit = true; } if (uit) continue; } b = s; }
+    return b > 12000 ? null : [o[0] + b * d[0], o[1] + b * d[1], o[2] + b * d[2]];
+  }
+  // afgeleiden: Ju, Jv naar stand (6) en lens (f/1000, k1, k2)
+  function rij(X, st, l, uit) {
+    const RX = mv(st.R, X), Y0 = RX[0] + st.t[0], Y1 = RX[1] + st.t[1], Y2 = RX[2] + st.t[2]; if (Y2 < 50) return false; const z = 1 / Y2, x = Y0 * z, y = Y1 * z, r = x * x + y * y; if (r > 3) return false;
+    const d = 1 + r * (l.k1 + r * l.k2), e = 2 * (l.k1 + 2 * r * l.k2), f = l.f, ux = f * (d + x * x * e), uy = f * x * y * e, vy = f * (d + y * y * e);
+    const du = [ux * z, uy * z, -(ux * x + uy * y) * z], dv = [uy * z, vy * z, -(uy * x + vy * y) * z], J = uit.J;
+    J[0] = du[2] * RX[1] - du[1] * RX[2]; J[1] = du[0] * RX[2] - du[2] * RX[0]; J[2] = du[1] * RX[0] - du[0] * RX[1]; J[3] = du[0] * 1000; J[4] = du[1] * 1000; J[5] = du[2] * 1000; J[6] = x * d * 1000; J[7] = f * x * r; J[8] = f * x * r * r;
+    J[9] = dv[2] * RX[1] - dv[1] * RX[2]; J[10] = dv[0] * RX[2] - dv[2] * RX[0]; J[11] = dv[1] * RX[0] - dv[0] * RX[1]; J[12] = dv[0] * 1000; J[13] = dv[1] * 1000; J[14] = dv[2] * 1000; J[15] = y * d * 1000; J[16] = f * y * r; J[17] = f * y * r * r;
+    uit.u = f * x * d + W / 2; uit.v = f * y * d + H / 2; return true;
+  }
+  const Q = { J: new Float64Array(18), u: 0, v: 0 };
+  /** stand zoeken bij een vaste lens; ob = [X, u, v, sigma]; op = [omhoog in camera-assen, sigma] of null */
+  function pas(st, ob, l, it, op) {
+    let cur = { R: st.R.slice(), t: st.t.slice() }, lam = 1e-3; const n = 6;
+    const kost = s => { let e = 0; for (const o of ob) { const q = beeld(o[0], s, l); if (!q) { e += 200; continue; } const r = Math.hypot(q[0] - o[1], q[1] - o[2]) / o[3]; e += r < 2.5 ? r * r : 5 * r - 6.25; } if (op) { const c = [s.R[2], s.R[5], s.R[8]]; e += ((c[0] - op[0][0]) ** 2 + (c[1] - op[0][1]) ** 2 + (c[2] - op[0][2]) ** 2) / op[1] ** 2; } return e; };
+    let k0 = kost(cur);
+    for (let i = 0; i < (it || 12); i++) {
+      const A = new Float64Array(36), B = new Float64Array(6), J = Q.J;
+      for (const o of ob) { if (!rij(o[0], cur, l, Q)) continue; const ru = Q.u - o[1], rv = Q.v - o[2], r = Math.hypot(ru, rv) / o[3], w = (r < 2.5 ? 1 : 2.5 / r) / (o[3] * o[3]); for (let a = 0; a < 6; a++) { B[a] -= w * (J[a] * ru + J[9 + a] * rv); for (let b = 0; b <= a; b++) A[a * 6 + b] += w * (J[a] * J[b] + J[9 + a] * J[9 + b]); } }
+      if (op) { const c = [cur.R[2], cur.R[5], cur.R[8]], w = 1 / op[1] ** 2, G = [[0, c[2], -c[1]], [-c[2], 0, c[0]], [c[1], -c[0], 0]], r = c.map((v, q) => v - op[0][q]); for (let a = 0; a < 3; a++) { B[a] -= w * (G[0][a] * r[0] + G[1][a] * r[1] + G[2][a] * r[2]); for (let b = 0; b <= a; b++) A[a * 6 + b] += w * (G[0][a] * G[0][b] + G[1][a] * G[1][b] + G[2][a] * G[2][b]); } }
+      for (let a = 0; a < 6; a++) for (let b = 0; b < a; b++) A[b * 6 + a] = A[a * 6 + b];
+      let ok = false, k1;
+      for (let p = 0; p < 6 && !ok; p++) { const C = A.slice(); for (let a = 0; a < n; a++) C[a * n + a] = C[a * n + a] * (1 + lam) + 1e-9; const x = los(C, B.slice(), n); if (!x) { lam *= 10; continue; } const nw = { R: mm(rot([x[0], x[1], x[2]]), cur.R), t: [cur.t[0] + 1000 * x[3], cur.t[1] + 1000 * x[4], cur.t[2] + 1000 * x[5]] }; k1 = kost(nw); if (k1 < k0) { ok = true; cur = nw; lam = Math.max(1e-7, lam / 5); } else lam *= 6; }
+      if (!ok) break; const wx = (k0 - k1) / k0; k0 = k1; if (wx < 1e-4) break;
+    }
+    cur.kost = k0; return cur;
+  }
+  /** alle vaste standpunten samen: lens (f, k1, k2) + stand van elk */
+  function vereffenLens(P, l0, it) {
+    const L0 = Math.max(W, H), pr = soort === 'breed' ? [START.breed * L0, .09 * L0, 0, .12, 0, .06] : [START.gewoon * L0, .1 * L0, 0, .05, 0, .03]; let l = { ...l0 }, lam = 1e-3; P = P.map(p => ({ ...p }));
+    const kost = (P, l) => { let e = ((l.f - pr[0]) / pr[1]) ** 2 + ((l.k1 - pr[2]) / pr[3]) ** 2 + ((l.k2 - pr[4]) / pr[5]) ** 2; for (const p of P) for (const o of p.ob) { const q = beeld(o[0], p, l), r = q ? Math.hypot(q[0] - o[1], q[1] - o[2]) / (2 * o[3]) : 9; e += r < 2 ? r * r : 4 * r - 4; } return e; };
+    let k0 = kost(P, l), info = 0;
+    for (let i = 0; i < (it || 6); i++) {
+      const G = new Float64Array(9), h = new Float64Array(3), wl = [1e6 / pr[1] ** 2, 1 / pr[3] ** 2, 1 / pr[5] ** 2], dl = [(l.f - pr[0]) / 1000, l.k1 - pr[2], l.k2 - pr[4]]; for (let a = 0; a < 3; a++) { G[4 * a] = wl[a]; h[a] = -wl[a] * dl[a]; } const blok = [], J = Q.J;
+      for (const p of P) { const A = new Float64Array(36), C = new Float64Array(18), b = new Float64Array(6);
+        for (const o of p.ob) { if (!rij(o[0], p, l, Q)) continue; const ru = Q.u - o[1], rv = Q.v - o[2], s = 2 * o[3], r = Math.hypot(ru, rv) / s, w = (r < 2 ? 1 : 2 / r) / (s * s);
+          for (let a = 0; a < 6; a++) { b[a] -= w * (J[a] * ru + J[9 + a] * rv); for (let c = 0; c < 6; c++) A[a * 6 + c] += w * (J[a] * J[c] + J[9 + a] * J[9 + c]); for (let c = 0; c < 3; c++) C[a * 3 + c] += w * (J[a] * J[6 + c] + J[9 + a] * J[15 + c]); }
+          for (let a = 0; a < 3; a++) { h[a] -= w * (J[6 + a] * ru + J[15 + a] * rv); for (let c = 0; c < 3; c++) G[a * 3 + c] += w * (J[6 + a] * J[6 + c] + J[15 + a] * J[15 + c]); } }
+        for (let a = 0; a < 6; a++) A[7 * a] = A[7 * a] * (1 + lam) + 1e-9; const T = []; for (let c = 0; c < 3; c++) T.push(los(A.slice(), [0, 1, 2, 3, 4, 5].map(a => C[a * 3 + c]), 6)); const v = los(A.slice(), Array.from(b), 6); if (!v || T.some(t => !t)) return null;
+        for (let a = 0; a < 3; a++) { for (let c = 0; c < 3; c++) { let s = 0; for (let q = 0; q < 6; q++) s += C[q * 3 + a] * T[c][q]; G[a * 3 + c] -= s; } let s = 0; for (let q = 0; q < 6; q++) s += C[q * 3 + a] * v[q]; h[a] -= s; } blok.push({ T, v }); }
+      const Gi = los(G.slice(), [1, 0, 0], 3), x = los(G, Array.from(h), 3); if (!x) return null; info = Gi ? Math.sqrt(Math.abs(Gi[0])) * 1000 : 0;
+      const l2 = { f: l.f + 1000 * x[0], k1: l.k1 + x[1], k2: l.k2 + x[2] }, P2 = P.map((p, i) => { const e = blok[i].v.map((v, q) => v - blok[i].T[0][q] * x[0] - blok[i].T[1][q] * x[1] - blok[i].T[2][q] * x[2]); return { ...p, R: mm(rot([e[0], e[1], e[2]]), p.R), t: [p.t[0] + 1000 * e[3], p.t[1] + 1000 * e[4], p.t[2] + 1000 * e[5]] }; });
+      if (!(l2.f > .3 * L0 && l2.f < 1.4 * L0)) { lam *= 10; continue; } const k1 = kost(P2, l2); if (k1 < k0) { const w = (k0 - k1) / k0; P = P2; l = l2; k0 = k1; lam = Math.max(1e-7, lam / 6); if (w < 1e-3) break; } else { lam *= 8; if (lam > 1e4) break; }
+    }
+    let n = 0; P.forEach(p => { n += p.ob.length * 2; }); return { l: { ...l, geleerd: P.length, marge: info }, P, fout: k0 / Math.max(1, n) };
+  }
+  /** nieuw standpunt? dan de lens bijleren */
+  function leer(l) {
+    if (!l.length || mis > 5 || standp.length >= 40) return; const o = oog(stand), as = tmv(stand.R, [0, 0, 1]), nm = l.map(m => m.s).sort().join();
+    const dichtbij = standp.some(k => Math.hypot(k.o[0] - o[0], k.o[1] - o[1], k.o[2] - o[2]) < 220 && dot(k.as, as) > (k.nm === nm ? .99 : .996)); if (dichtbij) return;
+    if (l.length < 2 && standp.length < 3) return; const ob = vanStickers(l), q = pas(stand, ob, lens, 10); if (q.kost / (ob.length * 2) > 5) return;
+    const P = standp.concat([{ R: q.R, t: q.t, ob, o, as, nm }]), r = vereffenLens(P, lens, standp.length < 6 ? 12 : 5); if (!r || r.fout > 2.5) { if (++slecht > 6) { slecht = 0; standp = []; lens = nieuweLens(); } return; }
+    slecht = 0; standp = r.P; if (standp.length >= 26) standp.splice(1 + Math.floor(Math.random() * 20), 1); lens = r.l; const z = standp[standp.length - 1]; stand = pas({ R: z.R, t: z.t }, ob, lens, 8); pt.forEach(p => { p.zwak = 1; });
+  }
+  // ---------- stickers ----------
+  function lees(D, m, ox, oy, k) {
+    const c4 = new cv_.MatVector(), ids = new cv_.Mat(), rej = new cv_.MatVector(), uit = []; k = k || 1; D.detectMarkers(m, c4, ids, rej);
+    for (let i = 0; i < ids.rows; i++) { const c = c4.get(i), s = ids.data32S[i] - 99; if (S[s]) uit.push({ s, p: Array.from(c.data32F, (v, j) => (k === 1 ? v : (v + .5) * k - .5) + (j % 2 ? oy : ox)), grof: k > 1 }); c.delete(); }
+    c4.delete(); ids.delete(); rej.delete(); return uit;
+  }
+  const zijde = p => { let s = 0; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; s += Math.hypot(p[2 * j] - p[2 * i], p[2 * j + 1] - p[2 * i + 1]); } return s / 4; };
+  function dichtbij() {
+    const o = oog(stand), kand = [];
+    for (const s in S) { const q = beeld(S[s].m, stand, lens); if (!q) continue; const v = o.map((x, i) => x - S[s].m[i]), hoek = dot(v, S[s].n) / len(v), z = lens.f * 79 / q[2]; if (hoek < .2 || z < 11 || q[0] < 6 || q[1] < 6 || q[0] > W - 6 || q[1] > H - 6) continue; kand.push({ s: +s, x: q[0], y: q[1], z }); }
+    kand.sort((a, b) => b.z - a.z); const uit = [];
+    for (const k of kand.slice(0, 10)) { const r = k.z * 1.05 + 26, x0 = Math.max(0, Math.floor(k.x - r)), y0 = Math.max(0, Math.floor(k.y - r)), x1 = Math.min(W, Math.ceil(k.x + r)), y1 = Math.min(H, Math.ceil(k.y + r)); if (x1 - x0 < 24 || y1 - y0 < 24) continue;
+      const a = cv_.matFromImageData(ctx.getImageData(x0, y0, x1 - x0, y1 - y0)), c = new cv_.Mat(); cv_.cvtColor(a, c, cv_.COLOR_RGBA2GRAY); a.delete(); const l = lees(detK, c, x0, y0); c.delete(); const m = l.find(q => q.s === k.s); if (m) uit.push(m); }
+    return uit;
+  }
+  const vanStickers = (l, zacht) => { zacht = zacht || 1; const ob = []; for (const m of l) { const z = zijde(m.p), sg = m.grof ? 1.6 : z < 25 ? 1 : .7; for (let i = 0; i < 4; i++) ob.push([S[m.s].c[i], m.p[2 * i], m.p[2 * i + 1], sg * zacht]); } return ob; };
+  const omhoog = () => zw && zwTeken ? zw.map(v => v * zwTeken) : null;
+  /** eerste stand uit het niets: 2 stickers, of 1 die groot in beeld is */
+  function eerste(l) {
+    const groot = l.length === 1 && zijde(l[0].p) > (soort === 'breed' ? 40 : 52); if (l.length < 2 && !groot) return null; const n = l.length * 4, a = [], b = [], ob = vanStickers(l), L0 = Math.max(W, H);
+    const proef = lens.geleerd > 2 && zoekF < 6 ? [lens] : (lens.geleerd ? [lens] : []).concat((groot ? [1] : [1, .87, 1.15]).map(q => ({ ...nieuweLens(), f: START[soort] * L0 * q }))), kand = [];
+    for (const le of proef) { a.length = b.length = 0; l.forEach(m => { for (let i = 0; i < 4; i++) { a.push(...S[m.s].c[i]); b.push(...recht(m.p[2 * i], m.p[2 * i + 1], le)); } });
+      const A = cv_.matFromArray(n, 1, cv_.CV_32FC3, a), B = cv_.matFromArray(n, 1, cv_.CV_32FC2, b), D = cv_.Mat.zeros(4, 1, cv_.CV_64F), C = cv_.matFromArray(3, 3, cv_.CV_64F, [1, 0, 0, 0, 1, 0, 0, 0, 1]);
+      for (const vlag of [0, 1, 8]) { const rv = new cv_.Mat(), tv = new cv_.Mat(); try { if (cv_.solvePnP(A, B, C, D, rv, tv, false, vlag) && isFinite(tv.data64F[2])) kand.push({ ...pas({ R: rot(Array.from(rv.data64F)), t: Array.from(tv.data64F) }, ob, le, 25), le }); } catch (e) {} rv.delete(); tv.delete(); } [A, B, C, D].forEach(q => q.delete()); }
+    const z = K.st, up = omhoog(), lijst = kand.filter(k => { const o = oog(k), h = mv(k.R, [0, 0, 1]); if (!l.every(m => dot(o.map((v, i) => v - S[m.s].m[i]), S[m.s].n) > 0)) return false; if (up && dot(h, up) < .97) return false; if (groot && !up && Math.min(Math.abs(h[0]), Math.abs(h[1])) > .3) return false; return true; }).sort((x, y) => x.kost - y.kost);
+    const eigen = lijst.find(k => k.le === lens), goed = eigen && eigen.kost < lijst[0].kost * 1.5 + 6 * n ? eigen : lijst[0], ja = goed && goed.kost / (n * 2) < (goed.le.geleerd ? 7 : 14); if (ja) { zoekF = 0; if (goed.le !== lens) { lens = goed.le; standp = []; } return goed; } if (l.length >= 2) { zoekF++; if (zoekF > 9) { lens = nieuweLens(); standp = []; zoekF = 0; } } return null;
+  }
+  // ---------- gewone beeldpunten ----------
+  function stroom() {
+    if (!hVorig || pt.length < 4) return []; const n = pt.length, a = cv_.matFromArray(n, 1, cv_.CV_32FC2, pt.flatMap(p => [p.x / HALF, p.y / HALF])), b = new cv_.Mat(), st = new cv_.Mat(), er = new cv_.Mat(), uit = [];
+    try { cv_.calcOpticalFlowPyrLK(hVorig, hv, a, b, st, er, new cv_.Size(17, 17), 4, new cv_.TermCriteria(3, 20, .03)); for (let i = 0; i < n; i++) { const x = b.data32F[2 * i] * HALF, y = b.data32F[2 * i + 1] * HALF; if (st.data[i] && er.data32F[i] < 22 && x > 8 && y > 8 && x < W - 8 && y < H - 8) uit.push({ ...pt[i], x, y }); } } catch (e) {}
+    [a, b, st, er].forEach(q => q.delete()); return uit;
+  }
+  function nieuwePunten(sterk) {
+    const c = new cv_.Mat(), leeg = new cv_.Mat(); try { cv_.goodFeaturesToTrack(hv, c, 90, .012, 26, leeg, 5, false, .04); } catch (e) {}
+    for (let i = 0; i < c.rows && pt.length < 70; i++) { const x = c.data32F[2 * i] * HALF, y = c.data32F[2 * i + 1] * HALF; if (pt.some(p => Math.abs(p.x - x) + Math.abs(p.y - y) < 40)) continue; const X = kamerpunt(x, y, stand); if (X) pt.push({ x, y, X, slecht: 0, zwak: sterk ? 0 : 1 }); }
+    c.delete(); leeg.delete();
+  }
+  function witpunt(l) {                     // het wit van het stickerpapier = licht en kleur van de kamer
+    const w = []; for (const m of l) { if (zijde(m.p) < 16) continue; for (const k of [-1, 1]) { const q = S[m.s], b = beeld(q.m.map((v, i) => v + k * 46 * q.u[i]), stand, lens); if (!b) continue; const x = Math.round(b[0]), y = Math.round(b[1]); if (x < 1 || y < 1 || x > W - 2 || y > H - 2) continue; const e = ctx.getImageData(x, y, 1, 1).data; w.push([e[0], e[1], e[2]]); } }
+    if (!w.length) return; w.sort((a, b) => a[1] - b[1]); const m = w[w.length >> 1].map(v => (v / 255) ** 2.2); wit = wit ? wit.map((v, i) => v + .08 * (m[i] - v)) : m;
+  }
+  function weg() { stand = null; pt = []; mis = 0; vorige = null; }
+  /** andere camera: 'gewoon' of 'breed'; bekend = eerder geleerde lens { f (deel van de lange zijde), k1, k2 } */
+  function zetLens(s, bekend) { soort = s; weg(); standp = []; lens = null; zoekF = slecht = 0; Volg._bekend = bekend || null; }
+  /** waterpas van de gsm: richting 'omhoog' in camera-assen (x rechts, y omlaag, z vooruit); het teken leert hij zelf uit de stickers */
+  function zwaarte(v) { zw = v ? een(v) : null; }
+  /** kleine trillingen wegmiddelen als de gsm stil hangt */
+  function rustig(q, l) {
+    if (!vorige) { vorige = q; return q; } const dR = draai(mm(q.R, tr(vorige.R))), px = len(dR) * lens.f + lens.f * Math.hypot(...oog(q).map((v, i) => v - oog(vorige)[i])) / 3000; const a = px > 7 ? 1 : px > 2.5 ? .6 : l >= 2 ? .3 : .22;
+    if (a === 1) { vorige = q; return q; } const o0 = oog(vorige), o1 = oog(q), o = o0.map((v, i) => v + a * (o1[i] - v)), R = mm(rot(dR.map(v => v * a)), vorige.R); vorige = { R, t: mv(R, o).map(v => -v) }; return vorige;
+  }
+  function stap(bron, bw, bh) {
+    const s = Math.min(1, LANG / Math.max(bw, bh)), w = Math.round(bw * s / 4) * 4, h = Math.round(bh * s / 4) * 4; nr++;
+    if (w !== W || h !== H) { const zelfde = Math.max(w, h) === Math.max(W, H); W = w; H = h; cnv.width = w; cnv.height = h; hc.width = w / HALF; hc.height = h / HALF; weg(); standp = []; if (!zelfde) lens = null; if (hVorig) { hVorig.delete(); hVorig = null; } }
+    if (!lens) { lens = nieuweLens(); const b = Volg._bekend; if (b) lens = { f: b.f * Math.max(W, H), k1: b.k1, k2: b.k2, geleerd: 3 }; }
+    ctx.drawImage(bron, 0, 0, W, H); hx.drawImage(cnv, 0, 0, W / HALF, H / HALF);
+    const hm = cv_.matFromImageData(hx.getImageData(0, 0, W / HALF, H / HALF)); hv = new cv_.Mat(); cv_.cvtColor(hm, hv, cv_.COLOR_RGBA2GRAY); hm.delete();
+    const zoek = () => { if (nr % 2) return lees(det, hv, 0, 0, HALF); const a = cv_.matFromImageData(ctx.getImageData(0, 0, W, H)), c = new cv_.Mat(); cv_.cvtColor(a, c, cv_.COLOR_RGBA2GRAY); a.delete(); const l = lees(det, c, 0, 0); c.delete(); return l; };
+    let l = [], vol = false; const up = omhoog();
+    if (stand) {
+      pt = stroom(); let ob = pt.map(p => [p.X, p.x, p.y, 2]); if (ob.length >= 10) stand = pas(stand, ob, lens, 8);
+      l = dichtbij(); if (!l.length && ob.length < 14) { l = zoek(); vol = true; }
+      else if (l.length < 2 && nr % 6 === 0) for (const m of lees(det, hv, 0, 0, HALF)) if (!l.some(q => q.s === m.s)) l.push(m);     // stickers die niet op hun verwachte plaats stonden
+      const veel = pt.length >= 18, so = vanStickers(l, veel ? (l.length === 1 ? 3.5 : l.length === 2 ? 1.4 : 1) : 1), wt = Math.max(1.6, 3.4 - .4 * l.length); ob = so.concat(pt.map(p => [p.X, p.x, p.y, l.length >= 2 ? wt + 1.5 : wt]));
+      if (l.length >= 1 || pt.length >= 10) {
+        const q = pas(stand, ob, lens, 12, l.length < 2 && up ? [up, .03] : null); let e = 0; so.forEach(o => { const b = beeld(o[0], q, lens); e += b ? Math.hypot(b[0] - o[1], b[1] - o[2]) : 50; });
+        if (l.length >= 2 && e / so.length > (l.some(m => m.grof) ? 12 : 9)) { const n = eerste(l); if (n) { stand = n; pt.forEach(p => { p.zwak = 1; p.slecht = 0; }); vorige = null; } else mis++; } else { stand = q; if (l.length >= 2 || (l.length && pt.length > 12)) mis = 0; else mis++; }
+        if (mis > 150) weg();
+      } else { mis += 5; if (mis > 14) weg(); }
+      if (stand) pt = pt.filter(p => { const b = beeld(p.X, stand, lens), r = b ? Math.hypot(b[0] - p.x, b[1] - p.y) : 99; p.slecht = r > 6 ? p.slecht + 1 : 0; if (l.length >= 2 && (p.zwak || nr % 5 === 0)) { const X = kamerpunt(p.x, p.y, stand); if (X) { const k = p.zwak ? 1 : .35; p.X = p.X.map((v, i) => v + k * (X[i] - v)); if (p.zwak) p.slecht = 0; p.zwak = 0; } } return p.slecht < 4 && r < (p.zwak ? 80 : 40); });
+    }
+    if (!stand) { if (!vol) l = zoek(); const q = eerste(l); if (q) { stand = q; mis = 0; pt = []; vorige = null; } }
+    if (stand && l.length && !l.some(m => m.grof)) leer(l);
+    if (stand && zw && l.length >= 2 && mis === 0) { const h = mv(stand.R, [0, 0, 1]), c = dot(h, zw); if (Math.abs(c) > .985) { const t = Math.sign(c); zwGoed = Math.sign(zwGoed) === t ? zwGoed + t : t; if (Math.abs(zwGoed) > 8) zwTeken = t; } else { zwGoed = 0; if (Math.abs(c) < .95) zwTeken = 0; } }
+    if (stand) { if (l.length) witpunt(l); if (pt.length < 45 && (l.length >= 2 || mis < 30)) nieuwePunten(l.length >= 2); }
+    if (hVorig) hVorig.delete(); hVorig = hv; hv = null; const q = stand && rustig(stand, l.length);
+    return { ok: !!stand, R: q && q.R, t: q && q.t, f: lens.f, k1: lens.k1, k2: lens.k2, W, H, n: l.length, punten: pt.length, wit, stickers: l, beeld: cnv, mis, leer: standp.length, marge: lens.marge, waterpas: zwTeken };
+  }
+  const lensNu = () => lens && standp.length >= 5 && lens.marge < .03 * Math.max(W, H) ? { f: lens.f / Math.max(W, H), k1: lens.k1, k2: lens.k2 } : null;
+  return { start, stap, weg, zetLens, zwaarte, lensNu, _: { oog: () => oog(stand), lens: () => lens, beeld: X => beeld(X, stand, lens) } };
+})();
+
+// Tekent het camerabeeld + de kast erover (WebGL, zonder extra bibliotheek). Licht zit in model.bin; het wit van de stickers bepaalt kleur en helderheid.
+function maakTekenaar(canvas, buf) {
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); if (!gl) throw new Error('geen 3D op dit toestel');
+  const u32 = gl.getExtension('OES_element_index_uint'); if (!u32) throw new Error('geen 3D op dit toestel');
+  const prog = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); } gl.linkProgram(p); const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); } return { p, u }; };
+  const A = prog('attribute vec2 a; varying vec2 t; uniform vec4 s; void main(){ t = a * .5 + .5; t.y = 1. - t.y; gl_Position = vec4(a * s.xy + s.zw, 1., 1.); }', 'precision mediump float; varying vec2 t; uniform sampler2D b; void main(){ gl_FragColor = texture2D(b, t); }');
+  const B = prog(`attribute vec3 p; attribute vec2 g; attribute float e, m; uniform mat3 R; uniform vec3 T; uniform vec4 P; uniform vec3 V; varying vec2 G; varying float E, M;
+    void main(){ vec3 y = R * p + T; float q = y.z > 1. ? min(dot(y.xy, y.xy) / (y.z * y.z), V.z) : V.z; y.xy *= 1. + q * (V.x + q * V.y); G = g; E = e; M = m; float n = 60., f = 24000.; gl_Position = vec4(P.x * y.x, -P.y * y.y, (f + n) / (f - n) * y.z - 2. * f * n / (f - n), y.z); }`,
+    `precision highp float; varying vec2 G; varying float E, M; uniform vec3 W; uniform float D;
+    float h(vec2 p){ p = mod(p, 251.); vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+    float r(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1., 1.)), f.x), f.y); }
+    void main(){ vec3 c = vec3(.92);
+      if (M > .5 && M < 1.5) { float n = G.y / 85. + 2.6 * r(vec2(G.x / 700., G.y / 110.)); float t = .28 * (.5 + .5 * sin(6.2832 * n)) + .4 * r(vec2(G.x / 420., G.y / 16.)) + .32 * r(vec2(G.x / 260., G.y / 5.)); t = t * .75 + .25 * r(vec2(G.x / 90., G.y / 1.8)); c = pow(mix(vec3(.769, .643, .478), vec3(.886, .8, .659), t), vec3(2.2)) * 1.15; }
+      else if (M > 1.5 && M < 2.5) c = vec3(.3); else if (M > 2.5) c = vec3(.02);
+      vec3 l = c * (E + (M > 2.5 ? .3 : 0.)) * W; l = l / (1. + max(vec3(0.), l - .75) * .8); gl_FragColor = vec4(pow(clamp(l, 0., 1.), vec3(1. / 2.2)), D); }`);
+  // vloer met zachte schaduw (enkel bij rondkijken)
+  const C = prog('attribute vec2 a; uniform mat3 R; uniform vec3 T; uniform vec4 P; uniform vec4 B; varying vec2 t; void main(){ vec3 q = vec3(mix(B.xy - 4000., B.zw + 4000., a * .5 + .5), 0.); t = q.xy; vec3 y = R * q + T; float n = 60., f = 24000.; gl_Position = vec4(P.x * y.x, -P.y * y.y, (f + n) / (f - n) * y.z - 2. * f * n / (f - n), y.z); }', 'precision highp float; varying vec2 t; uniform vec4 B; void main(){ vec2 d = max(max(B.xy - t, t - B.zw), 0.); float s = .30 * exp(-length(d) / 170.) + .10 * exp(-length(d) / 900.); gl_FragColor = vec4(.10, .09, .08, s); }');
+  const vlak = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vlak); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const [nv, ni] = new Uint32Array(buf, 0, 2), vb = gl.createBuffer(), ib = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(buf, 8, nv * 7), gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(buf, 8 + nv * 28, ni), gl.STATIC_DRAW);
+  const vf = new Float32Array(buf, 8, nv * 7), doos = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (let i = 0; i < nv * 7; i += 7) for (let k = 0; k < 3; k++) { doos[k] = Math.min(doos[k], vf[i + k]); doos[k + 3] = Math.max(doos[k + 3], vf[i + k]); }
+  /** lens buigt niet verder om dan waar ze nog oploopt */
+  const rMax = (a, b) => { let r = 0; while (r < 6 && 1 + 3 * a * r + 5 * b * r * r > .05) r += .02; return r; };
+  function meubel(r, sx, sy, wit, dek) {
+    gl.enable(gl.DEPTH_TEST); gl.useProgram(B.p); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+    for (const [n, g, o] of [['p', 3, 0], ['g', 2, 12], ['e', 1, 20], ['m', 1, 24]]) { const l = gl.getAttribLocation(B.p, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, g, gl.FLOAT, false, 28, o); }
+    const R = r.R; gl.uniformMatrix3fv(B.u.R, false, [R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]]); gl.uniform3f(B.u.T, ...r.t); gl.uniform4f(B.u.P, 2 * r.f / r.W * sx, 2 * r.f / r.H * sy, 0, 0); gl.uniform3f(B.u.V, r.k1 || 0, r.k2 || 0, rMax(r.k1 || 0, r.k2 || 0));
+    gl.uniform3f(B.u.W, ...wit); gl.uniform1f(B.u.D, dek);
+    if (dek < .99) { gl.colorMask(false, false, false, false); gl.drawElements(gl.TRIANGLES, ni, gl.UNSIGNED_INT, 0); gl.colorMask(true, true, true, true); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); }
+    gl.drawElements(gl.TRIANGLES, ni, gl.UNSIGNED_INT, 0); gl.depthFunc(gl.LESS); gl.disable(gl.BLEND);
+  }
+  const maat = () => { const s = Math.min(2, window.devicePixelRatio || 1), cw = Math.round(canvas.clientWidth * s), ch = Math.round(canvas.clientHeight * s); if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; } return [cw, ch]; };
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  /** r = uitkomst van Volg.stap; dekking 0..1 */
+  const teken = function (r, dekking) {
+    const [cw, ch] = maat(), k = Math.max(cw / r.W, ch / r.H), sx = r.W * k / cw, sy = r.H * k / ch;       // beeldvullend, midden gelijk
+    gl.viewport(0, 0, cw, ch); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(A.p); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, r.beeld); gl.uniform4f(A.u.s, sx, sy, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, vlak); const la = gl.getAttribLocation(A.p, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!r.ok || dekking < .02) return;
+    meubel(r, sx, sy, (r.wit || [.5, .5, .5]).map(v => Math.min(1.5, Math.max(.12, v * 1.45))), dekking);
+  };
+  /** rondkijken: az = draaien (0 = recht ervoor), el = hoogte, zoom 1 = alles in beeld. Het meubel staat met de rug naar +y (kast) of vrij (trap). */
+  teken.rond = function (az, el, zoom) {
+    const [cw, ch] = maat(), m = [0, 1, 2].map(k => (doos[k] + doos[k + 3]) / 2), e = [0, 1, 2].map(k => doos[k + 3] - doos[k]), f = 1.7 * Math.max(cw, ch), ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
+    const breed = Math.abs(ca) * e[0] + Math.abs(sa) * e[1], diep = Math.abs(sa) * e[0] + Math.abs(ca) * e[1], hoog = e[2] * ce + diep * Math.abs(se); const d = (Math.max(breed * f / (cw * .88), hoog * f / (ch * .84)) + diep / 2) / zoom;
+    const z = [sa * ce, ca * ce, -se], x = [ca, -sa, 0], y = [-sa * se, -ca * se, -ce], o = m.map((v, i) => v - z[i] * d), R = [...x, ...y, ...z], t = [x, y, z].map(a => -(a[0] * o[0] + a[1] * o[1] + a[2] * o[2])), r = { R, t, f, W: cw, H: ch };
+    gl.viewport(0, 0, cw, ch); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.clearColor(.925, .93, .92, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (el > .02) { gl.useProgram(C.p); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.bindBuffer(gl.ARRAY_BUFFER, vlak); const lc = gl.getAttribLocation(C.p, 'a'); gl.enableVertexAttribArray(lc); gl.vertexAttribPointer(lc, 2, gl.FLOAT, false, 0, 0); gl.uniformMatrix3fv(C.u.R, false, [R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]]); gl.uniform3f(C.u.T, ...t); gl.uniform4f(C.u.P, 2 * f / cw, 2 * f / ch, 0, 0); gl.uniform4f(C.u.B, doos[0], doos[1], doos[3], doos[4]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disable(gl.BLEND); }
+    meubel(r, 1, 1, [.92, .9, .87], 1);
+  };
+  teken.doos = doos; return teken;
+}
+
+const $ = i => document.getElementById(i), toon = (i, a) => { $(i).hidden = !a; }, test = /[?&]test/.test(location.search), ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
+let D = null, kamer = null, modelBuf = null, tekenLive = null, tekenRond = null;
+const wacht = t => { $('wachttekst').textContent = t; toon('wacht', true); toon('blad', false); };
+// ---------- gegevens: k/<nummer>.dat, versleuteld; de sleutel staat enkel in de link (na #) en gaat nooit naar de server ----------
+async function haalGegevens() {
+  const h = decodeURIComponent(location.hash.slice(1)).trim().split('.'); if (h.length !== 2 || !/^[A-Za-z0-9_-]{6,}$/.test(h[0]) || h[1].length < 20) return wacht('Deze link is niet volledig. Open de link opnieuw uit het bericht van Mermuys, of scan de QR-code.');
+  let r; try { r = await fetch(h[0] + '.dat', { cache: 'no-cache' }); } catch (e) { return wacht('Geen internet. Kijk je verbinding na en laad de pagina opnieuw.'); }
+  if (r.status === 404) return wacht('Deze pagina staat er niet meer. Vraag Mermuys om een nieuwe link: 0497 45 51 73.'); if (!r.ok) return wacht('Laden is niet gelukt. Probeer het straks nog eens.');
+  try {
+    const b = await r.arrayBuffer(), s = Uint8Array.from(atob(h[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), k = await crypto.subtle.importKey('raw', s, 'AES-GCM', false, ['decrypt']);
+    const p = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(b, 0, 12) }, k, new Uint8Array(b, 12)), n = new DataView(p).getUint32(0, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(p, 4, n))), o = 4 + n; J.stuk = i => p.slice(o + J.delen[i][0], o + J.delen[i][0] + J.delen[i][1]); D = J;
+  } catch (e) { return wacht('Deze link klopt niet helemaal. Open de link opnieuw uit het bericht van Mermuys, of scan de QR-code.'); }
+  if (D.geldig_tot && new Date() > new Date(D.geldig_tot + 'T23:59:59')) return wacht('Deze pagina was geldig tot ' + D.geldig_tot.split('-').reverse().join('/') + '. Vraag Mermuys om een nieuwe link: 0497 45 51 73.');
+  toonBlad();
+}
+const blobUrl = i => URL.createObjectURL(new Blob([D.stuk(i)], { type: 'image/jpeg' }));
+function toonBlad() {
+  document.title = D.kop + ' · Mermuys'; $('kop').textContent = D.kop; $('intro').textContent = D.intro || ''; $('geldig').textContent = D.geldig_tot ? 'Deze pagina werkt tot ' + D.geldig_tot.split('-').reverse().join('/') + '.' : ''; toon('wacht', false); toon('blad', true);
+  if (D.fotos && D.fotos.length) {
+    const F = D.fotos.map(f => ({ ...f, a: blobUrl(f.nu), b: blobUrl(f.straks) })), kies = i => { const f = F[i]; $('schuif').style.aspectRatio = f.w + '/' + f.h; $('nu').src = f.a; $('straks').src = f.b; $('nu').alt = 'De kamer nu'; $('straks').alt = 'De kamer met ' + D.ding; [...$('kies').children].forEach((b, k) => b.setAttribute('aria-current', k === i)); };
+    F.forEach((f, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'foto ' + (i + 1)); b.style.backgroundImage = 'url(' + f.b + ')'; b.onclick = () => kies(i); $('kies').appendChild(b); }); toon('kies', F.length > 1); kies(0); toon('fotos', true);
+    const zet = () => $('schuif').style.setProperty('--x', $('regel').value + '%'); $('regel').oninput = zet; zet();
+  }
+  if (D.model !== undefined && D.model !== null) { modelBuf = D.stuk(D.model); toon('driedee', true); rondkijken(); if (D.kamer) { kamer = D.kamer; $('zelftekst').textContent = 'De stickers van de opmeting tonen je gsm waar ' + D.ding + ' komt. Zo zie je ' + (D.hem || 'hem') + ' op zijn echte plaats, op ware grootte.'; toon('zelf', true); } }
+}
+// ---------- rondkijken ----------
+function rondkijken() {
+  try { tekenRond = maakTekenaar($('rond'), modelBuf.slice(0)); } catch (e) { return toon('driedee', false); }
+  const c = $('rond'), g = D.kijk || {}, lim = g.vrij ? Math.PI * 4 : g.lim || 1.25, top = g.top || (g.vrij ? 1.1 : .5); let az = g.az === undefined ? .45 : g.az, el = g.el === undefined ? .12 : g.el, z = 1, snel = 0, bezig = false; const v = new Map(); let knijp = 0;
+  const nu = () => { if (bezig) return; bezig = true; requestAnimationFrame(() => { bezig = false; tekenRond.rond(az, el, z); if (Math.abs(snel) > .0004 && !v.size) { az = Math.max(-lim, Math.min(lim, az + snel)); snel *= .93; nu(); } }); };
+  c.onpointerdown = e => { v.set(e.pointerId, [e.clientX, e.clientY]); try { c.setPointerCapture(e.pointerId); } catch (x) {} snel = 0; knijp = 0; };
+  c.onpointermove = e => { const p = v.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; v.set(e.pointerId, [e.clientX, e.clientY]); if (v.size === 2) { const [a, b] = [...v.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (knijp) z = Math.max(.8, Math.min(5, z * d / knijp)); knijp = d; } else { snel = dx * .006; az = Math.max(-lim, Math.min(lim, az + snel)); el = Math.max(-.1, Math.min(top, el + dy * .004)); } nu(); };
+  c.onpointerup = c.onpointercancel = e => { v.delete(e.pointerId); knijp = 0; if (matchMedia('(prefers-reduced-motion: reduce)').matches) snel = 0; nu(); }; c.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  c.onwheel = e => { if (!e.ctrlKey) return; e.preventDefault(); z = Math.max(.8, Math.min(5, z * Math.exp(-e.deltaY / 300))); nu(); };
+  c.onkeydown = e => { const k = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08] }[e.key]; if (!k) return; e.preventDefault(); az = Math.max(-lim, Math.min(lim, az + k[0])); el = Math.max(-.1, Math.min(top, el + k[1])); nu(); };
+  new ResizeObserver(nu).observe(c); nu(); window.__rond = (a, e, q) => { az = a; el = e; z = q || 1; tekenRond.rond(az, el, z); };
+}
+// ---------- camera ----------
+const video = document.createElement('video'); video.playsInline = true; video.muted = true; video.setAttribute('playsinline', '');
+let klaar = false, loopt = false, verberg = false, dek = 0, spoor = null, laatste = null, tijden = [], had = 0, slot = null, vorigeTijd = -1, mTekst = '';
+let cams = [], camNr = 0, breed = false, hardZoom = null;     // cams = camera's achteraan (gewone, 0,5x, ...)
+function fout(t) { $('fout').textContent = t; toon('fout', !!t); if (t) { stopCam(); $('fout').scrollIntoView({ block: 'center' }); } $('begin').disabled = false; $('begin').textContent = t ? 'Opnieuw proberen' : 'Start de camera'; }
+function meld(a, b) { const t = a ? a + '|' + (b || '') : ''; if (t === mTekst) return; mTekst = t; toon('melding', !!a); $('melding').textContent = a || ''; if (a && b) { const s = document.createElement('small'); s.textContent = b; $('melding').appendChild(s); } }
+function laadCv() { if (window.cv && window.cv.Mat) return Promise.resolve(); return new Promise((ok, nok) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js'; s.onerror = () => nok(new Error('geen internet')); s.onload = () => { const t0 = Date.now(), k = () => { const c = window.cv; if (c && c.Mat) return ok(); if (c && c.then) c.then(m => { window.cv = m; }); if (Date.now() - t0 > 40000) return nok(new Error('het laden duurt te lang')); setTimeout(k, 80); }; k(); }; document.head.appendChild(s); }); }
+const lensSl = () => 'mermuys_lens_' + (hardZoom ? (breed ? 'z05' : 'z1') : (spoor && spoor.label || camNr));
+function kiesLens() { let b = null; try { b = JSON.parse(ls(lensSl()) || 'null'); } catch (e) {} Volg.zetLens(breed ? 'breed' : 'gewoon', b); }
+function bewaarLens() { const l = Volg.lensNu && Volg.lensNu(); if (l && l.f > .2 && l.f < 2) ls(lensSl(), JSON.stringify(l)); }
+const ISBREED = l => /ultra|0[.,]5/i.test(l || ''), ISVOOR = l => /front|voor(?!werp)|user|avant|face ?time|true ?depth/i.test(l || '');
+async function open_(id) {
+  if (spoor) { spoor.onended = null; spoor.stop(); } const eis = { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 }, ...(id ? { deviceId: { exact: id } } : { facingMode: { ideal: 'environment' } }) };
+  const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: eis }); video.srcObject = s; spoor = s.getVideoTracks()[0]; spoor.onended = () => loopt && fout('De camera is gestopt.'); await video.play();
+}
+async function camera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Deze browser kan de camera niet gebruiken. Open de link in Safari (iPhone) of Chrome (Android).');
+  await open_(null); const c = spoor.getCapabilities ? spoor.getCapabilities() : {}; hardZoom = c.zoom && c.zoom.min < .8 ? c.zoom : null; breed = false;
+  if (!hardZoom) {                              // aparte 0,5x-camera zoeken (iPhone: "Ultra Wide"; Android: 2de camera achteraan)
+    let l = []; try { l = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput'); } catch (e) {} const nu = spoor.getSettings().deviceId, achter = l.filter(d => d.deviceId && d.deviceId !== nu && !ISVOOR(d.label) && (/back|rear|achter|arri|environment|ultra/i.test(d.label)) && !/tele|dual|triple|dubbel|drie|macro|depth/i.test(d.label)), u = achter.filter(d => ISBREED(d.label));
+    cams = [{ id: nu, breed: false }].concat((u.length ? u.slice(0, 1) : achter.filter(d => !/iphone|ipad/i.test(navigator.userAgent)).slice(0, 3)).map(d => ({ id: d.deviceId, breed: true }))); camNr = 0;
+  }
+  toon('zoom', !!hardZoom || cams.length > 1); if (ls('mermuys_breed') === '1' && !$('zoom').hidden) { try { await wissel(true); } catch (e) {} } else kiesLens(); zoomTekst();
+}
+const zoomTekst = () => { $('zoom').textContent = breed ? '1x' : '0,5x'; $('zoom').setAttribute('aria-label', breed ? 'gewone lens' : 'brede lens, je ziet meer van de kamer'); };
+/** 0,5x aan of uit; op Android weten we niet welke camera de brede is: slechte (te kleine, macro) overslaan */
+async function wissel(stil) {
+  bewaarLens(); const wil = !breed;
+  if (hardZoom) { await spoor.applyConstraints({ advanced: [{ zoom: wil ? Math.max(hardZoom.min, .5) : 1 }] }); breed = wil; }
+  else if (!wil) { await open_(cams[0].id); camNr = 0; breed = false; }
+  else { const w0 = video.videoWidth * video.videoHeight, start = +(ls('mermuys_camnr') || 1); let goed = false; for (let i = 0; i < cams.length - 1 && !goed; i++) { const n = 1 + (start - 1 + i) % (cams.length - 1); try { await open_(cams[n].id); const cap = spoor.getCapabilities ? spoor.getCapabilities() : {}; if (cap.width && cap.width.max < 2500 && cams.length > 2) continue; if (video.videoWidth * video.videoHeight < w0 * .6) continue; camNr = n; goed = true; ls('mermuys_camnr', n); } catch (e) {} } if (!goed) { await open_(cams[0].id); camNr = 0; toon('zoom', false); if (!stil) meld('De brede lens werkt niet in deze browser'); kiesLens(); return; } breed = true; }
+  ls('mermuys_breed', breed ? '1' : '0'); kiesLens(); had = 0; zoomTekst();
+}
+// waterpas van de gsm helpt het beeld rechtop te houden; enkel waar de browser dat zonder vraag geeft
+let zwAan = false; function waterpas() { if (zwAan || typeof DeviceMotionEvent === 'undefined' || typeof DeviceMotionEvent.requestPermission === 'function') return; zwAan = true; let g = null; addEventListener('devicemotion', e => { const a = e.accelerationIncludingGravity; if (!loopt || !a || a.x === null) return; const h = ((screen.orientation && screen.orientation.angle) || 0) * Math.PI / 180, x = a.x * Math.cos(h) + a.y * Math.sin(h), y = -a.x * Math.sin(h) + a.y * Math.cos(h), n = Math.hypot(x, y, a.z); if (Math.abs(n - 9.81) > 1.2) return; const v = [x / n, -y / n, -a.z / n]; g = g ? g.map((q, i) => q + .2 * (v[i] - q)) : v; Volg.zwaarte(g); }); }
+async function begin() {
+  $('begin').disabled = true; $('begin').textContent = 'Even laden…'; toon('fout', false);
+  if (!klaar) { try { await laadCv(); Volg.start(window.cv, kamer); tekenLive = maakTekenaar($('beeld'), modelBuf.slice(0)); klaar = true; } catch (e) { return fout('Laden is niet gelukt (' + (e.message || e) + '). Kijk je internet na en probeer opnieuw.'); } }
+  toon('cam', true); document.body.classList.add('vast'); toon('meet', test); meld('Camera starten…');
+  try { await camera(); } catch (e) { return fout(e.name === 'NotAllowedError' ? 'Je gsm laat de camera niet toe voor deze pagina. Sta de camera toe in de instellingen van de browser en probeer opnieuw.' : e.name === 'NotReadableError' ? 'De camera is bezet door een andere app. Sluit die en probeer opnieuw.' : e.name === 'NotFoundError' ? 'Geen camera gevonden.' : e.message); }
+  $('begin').disabled = false; $('begin').textContent = 'Start de camera'; waterpas(); wakker(); had = 0; dek = 0; laatste = null; if (!loopt) { loopt = true; Volg.weg(); beurt(); }
+}
+function stopCam() { loopt = false; if (klaar) bewaarLens(); if (spoor) { spoor.onended = null; spoor.stop(); spoor = null; } if (slot) { slot.release().catch(() => {}); slot = null; } toon('cam', false); document.body.classList.remove('vast'); }
+async function wakker() { try { if (navigator.wakeLock && !document.hidden) slot = await navigator.wakeLock.request('screen'); } catch (e) {} }
+let nBeeld = 0;
+function beurt() {
+  if (!loopt) return;
+  if (!document.hidden && video.readyState >= 2 && video.videoWidth && video.currentTime !== vorigeTijd) {
+    vorigeTijd = video.currentTime; const t0 = performance.now(); let r = null;
+    try { r = Volg.stap(video, video.videoWidth, video.videoHeight); } catch (e) { if (test) $('meet').textContent = 'fout ' + (e.message || e); Volg.weg(); }
+    if (r) {
+      laatste = r; const zeker = r.ok && r.mis < 60; dek += ((zeker && !verberg ? 1 : 0) - dek) * (verberg ? 1 : .35); if (zeker && !verberg && dek > .97) dek = 1; tekenLive(r, dek); if (++nBeeld % 150 === 0) bewaarLens();
+      if (zeker) { had = Date.now(); meld(r.n === 0 && r.mis > 25 ? 'Richt terug op een sticker' : ''); }
+      else if (had) meld('De stickers zijn uit beeld', 'Richt op twee stickers tegelijk');
+      else meld(r.stickers.length ? 'Eén sticker gezien' : 'Zoek de stickers', r.stickers.length ? (!$('zoom').hidden && !breed ? 'Ga achteruit, of tik op 0,5x' : 'Ga wat achteruit tot er twee in beeld zijn') : 'Richt je gsm rustig op twee stickers tegelijk');
+      if (test) { tijden.push(performance.now() - t0); if (tijden.length > 20) tijden.shift(); const d = tijden.reduce((a, b) => a + b, 0) / tijden.length; $('meet').textContent = r.W + 'x' + r.H + '  ' + d.toFixed(0) + ' ms  ' + (breed ? '0,5x' : '1x') + ' cams ' + cams.length + (hardZoom ? ' zoom' : '') + '\nstickers ' + r.stickers.map(s => 'S' + s.s).join(' ') + '\npunten ' + r.punten + '  f ' + (r.f / Math.max(r.W, r.H)).toFixed(3) + ' k ' + r.k1.toFixed(3) + ' ' + r.k2.toFixed(3) + ' leer ' + r.leer + (r.waterpas ? ' wp' : '') + (r.ok ? '\noog ' + Volg._.oog().map(v => (v / 1000).toFixed(2)).join(' ') : ''); }
+    }
+  }
+  if (video.requestVideoFrameCallback && !document.hidden) { let gedaan = false; const g = () => { if (!gedaan) { gedaan = true; beurt(); } }; video.requestVideoFrameCallback(g); setTimeout(g, 250); } else setTimeout(beurt, 40);
+}
+$('begin').onclick = begin; $('stop').onclick = () => stopCam(); let zoomBezig = false; $('zoom').onclick = async () => { if (zoomBezig) return; zoomBezig = true; meld('Lens wisselen…'); try { await wissel(); } catch (e) { try { await camera(); } catch (x) { fout('De camera is gestopt.'); } } zoomBezig = false; };
+{ const z = $('zonder'); z.addEventListener('pointerdown', x => { x.preventDefault(); verberg = true; dek = 0; }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(e => z.addEventListener(e, () => { verberg = false; })); z.oncontextmenu = e => e.preventDefault(); }
+$('foto').onclick = () => { if (!laatste) return; tekenLive(laatste, laatste.ok ? 1 : 0); $('beeld').toBlob(async b => { if (!b) return; const f = new File([b], 'mijn-kamer.jpg', { type: 'image/jpeg' }); try { if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f] }); } catch (e) { if (e.name === 'AbortError') return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'mijn-kamer.jpg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, 'image/jpeg', .92); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && loopt) { wakker(); if (spoor && spoor.readyState === 'ended') camera().catch(() => fout('De camera is gestopt.')); else video.play().catch(() => {}); } });
+addEventListener('hashchange', () => location.reload()); haalGegevens();
+</script></body></html>
