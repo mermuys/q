@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Mermuys · stuk</title>
+<meta name="claude:search" content="Stukpagina achter de QR-code op een zaagetiket van schrijnwerkerij Mermuys: per onderdeel van een kast de maten, het materiaal, de kantband, de route door het atelier en een draaibare 3D-weergave van de kast met het stuk in het oranje. Knoppen om een probleem te melden in AppSheet (Werf_klusjes).">
+<style>
+  :root { --ink:#1d1d1b; --sub:#6b6b66; --lijn:#e2e0da; --bg:#f6f5f2; --oranje:#e07b24; --kaart:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--ink); color:#fff; padding:12px 16px; display:flex; align-items:center; gap:12px; }
+  header .merk { font-weight:800; letter-spacing:.08em; font-size:14px; }
+  header .proj { margin-left:auto; font-size:13px; opacity:.8; text-align:right; }
+  .kop { padding:14px 16px 6px; display:flex; gap:12px; align-items:center; }
+  .letter { min-width:52px; height:52px; border-radius:8px; background:var(--ink); color:#fff; font:800 26px/52px system-ui; text-align:center; padding:0 8px; }
+  .letter:empty { display:none; }
+  h1 { font-size:21px; margin:0; line-height:1.15; }
+  .sub { color:var(--sub); font-size:13px; }
+  #v3d { width:100%; height:44vh; min-height:260px; background:#ecebe6; position:relative; touch-action:none; }
+  #v3d .hint { position:absolute; left:10px; bottom:8px; font-size:11px; color:var(--sub); pointer-events:none; }
+  #v3d .fout { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:13px; padding:20px; text-align:center; }
+  .kaart { background:var(--kaart); margin:12px; border-radius:10px; padding:12px 14px; border:1px solid var(--lijn); }
+  .kaart h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--sub); margin:0 0 8px; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0; }
+  dt { color:var(--sub); } dd { margin:0; font-weight:600; }
+  .knop { display:block; width:100%; margin:8px 0 0; padding:14px; border-radius:9px; border:0; font:600 16px system-ui; text-align:left;
+          background:var(--oranje); color:#fff; cursor:pointer; text-decoration:none; }
+  .knop.twee { background:#fff; color:var(--ink); border:1.5px solid var(--ink); }
+  .knop small { display:block; font-weight:400; font-size:12px; opacity:.85; }
+  .melding { font-size:13px; color:#8a4b12; background:#fdf1e5; border-radius:8px; padding:10px; margin-top:8px; display:none; }
+  details summary { cursor:pointer; font-weight:600; }
+  .lijst a { display:flex; justify-content:space-between; padding:9px 2px; border-bottom:1px solid var(--lijn); color:var(--ink); text-decoration:none; }
+  .lijst a span:last-child { color:var(--sub); font-size:13px; }
+  .lijst a.dit { color:var(--oranje); font-weight:700; }
+  .route span { display:inline-block; padding:3px 7px; margin:0 4px 4px 0; border-radius:5px; font-size:12px; font-weight:700; background:var(--lijn); color:var(--sub); }
+  .route span.aan { background:var(--ink); color:#fff; }
+  footer { text-align:center; color:var(--sub); font-size:11px; padding:16px; }
+</style>
+</head>
+<body>
+<header><div class="merk">MERMUYS</div><div class="proj" id="proj"></div></header>
+<div class="kop"><div class="letter" id="letter"></div><div><h1 id="naam">…</h1><div class="sub" id="sub"></div></div></div>
+<div id="v3d"><div class="hint">slepen = draaien · knijpen = zoomen</div></div>
+<div class="kaart"><h2>Stuk</h2><dl id="info"></dl><div class="route" id="route" style="margin-top:10px"></div></div>
+<div class="kaart"><h2>Probleem melden</h2>
+  <a class="knop" data-soort="dit onderdeel">Dit onderdeel<small>er is iets mis met dit stuk</small></a>
+  <a class="knop twee" data-soort="ander onderdeel van deze kast">Ander onderdeel van deze kast</a>
+  <a class="knop twee" data-soort="ander probleem op deze werf">Ander probleem op deze werf</a>
+  <div class="melding" id="nietgekoppeld">Melden via AppSheet is nog niet gekoppeld. Meld het voorlopig in de app bij Werf_klusjes van project <b id="pnr"></b>.</div>
+</div>
+<div class="kaart"><details><summary>Alle stukken van deze kast</summary><div class="lijst" id="lijst"></div></details></div>
+<footer id="voet"></footer>
+
+<script>const DATA = {"proj":"TEST","ruimte":"Test, niet maken","datum":"28/12/2026","stukken":{"TEST.001":{"nr":"TEST.001","kast":"Kast A","naam":"Zijwand L","mpr":"TEST_001","L":"700.2","B":"480.0","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["","abs_wit_1mm","","abs_wit_1mm"],"info":"","netto":"700.2 x 480","letter":"A"},"TEST.002":{"nr":"TEST.002","kast":"Kast A","naam":"Zijwand R","mpr":"TEST_002","L":"700.2","B":"480.0","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["","abs_wit_1mm","","abs_wit_1mm"],"info":"","netto":"700.2 x 480","letter":"A"},"TEST.003":{"nr":"TEST.003","kast":"Kast A","naam":"Grond","mpr":"TEST_003","L":"839.0","B":"460.0","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["","abs_wit_1mm","",""],"info":"","netto":"839 x 460","letter":"A"},"TEST.004":{"nr":"TEST.004","kast":"Kast A","naam":"Rug","mpr":"","L":"855.0","B":"690.2","mat":"Mel_Wit_8","route":"ZAAG MONT","nerf":"","nerfset":"","kb":["","","",""],"info":"","netto":"855 x 690.2","letter":"A"},"TEST.005":{"nr":"TEST.005","kast":"Kast A","naam":"Kop","mpr":"TEST_004","L":"839.0","B":"480.0","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["","abs_wit_1mm","",""],"info":"","netto":"839 x 480","letter":"A"},"TEST.006":{"nr":"TEST.006","kast":"Kast A","naam":"Ladefront 1","mpr":"TEST_005","L":"871.0","B":"172.4","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["abs_wit_1mm","abs_wit_1mm","abs_wit_1mm","abs_wit_1mm"],"info":"","netto":"871 x 172.4","letter":"A"},"TEST.007":{"nr":"TEST.007","kast":"Kast A","naam":"Ladefront 2","mpr":"TEST_006","L":"871.0","B":"172.4","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["abs_wit_1mm","abs_wit_1mm","abs_wit_1mm","abs_wit_1mm"],"info":"","netto":"871 x 172.4","letter":"A"},"TEST.008":{"nr":"TEST.008","kast":"Kast A","naam":"Ladefront 3","mpr":"TEST_007","L":"871.0","B":"172.4","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["abs_wit_1mm","abs_wit_1mm","abs_wit_1mm","abs_wit_1mm"],"info":"","netto":"871 x 172.4","letter":"A"},"TEST.009":{"nr":"TEST.009","kast":"Kast A","naam":"Ladefront 4","mpr":"TEST_007","L":"871.0","B":"172.4","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["abs_wit_1mm","abs_wit_1mm","abs_wit_1mm","abs_wit_1mm"],"info":"","netto":"871 x 172.4","letter":"A"},"TEST.010":{"nr":"TEST.010","kast":"Kast A","naam":"Paslat L","mpr":"","L":"700.2","B":"50.0","mat":"MEL_Wit_18","route":"ZAAG KB MONT","nerf":"","nerfset":"","kb":["","abs_wit_1mm","abs_wit_1mm","abs_wit_1mm"],"info":"overmaat +0/+51; netto 700.2x50","netto":"700.2 x 50","letter":"A"},"TEST.011":{"nr":"TEST.011","kast":"Kast A","naam":"Paslat retour L","mpr":"","L":"700.2","B":"101.0","mat":"MEL_Wit_18","route":"ZAAG KB MONT","nerf":"","nerfset":"","kb":["","","abs_wit_1mm","abs_wit_1mm"],"info":"overmaat +0/+20; netto 700.2x101","netto":"700.2 x 101","letter":"A"},"TEST.012":{"nr":"TEST.012","kast":"Kast B","naam":"Zijwand L","mpr":"TEST_001","L":"700.2","B":"480.0","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["","abs_wit_1mm","","abs_wit_1mm"],"info":"","netto":"700.2 x 480","letter":"B"},"TEST.013":{"nr":"TEST.013","kast":"Kast B","naam":"Zijwand R","mpr":"TEST_002","L":"700.2","B":"480.0","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["","abs_wit_1mm","","abs_wit_1mm"],"info":"","netto":"700.2 x 480","letter":"B"},"TEST.014":{"nr":"TEST.014","kast":"Kast B","naam":"Grond","mpr":"TEST_003","L":"839.0","B":"460.0","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["","abs_wit_1mm","",""],"info":"","netto":"839 x 460","letter":"B"},"TEST.015":{"nr":"TEST.015","kast":"Kast B","naam":"Rug","mpr":"","L":"855.0","B":"690.2","mat":"Mel_Wit_8","route":"ZAAG MONT","nerf":"","nerfset":"","kb":["","","",""],"info":"","netto":"855 x 690.2","letter":"B"},"TEST.016":{"nr":"TEST.016","kast":"Kast B","naam":"Kop","mpr":"TEST_004","L":"839.0","B":"480.0","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["","abs_wit_1mm","",""],"info":"","netto":"839 x 480","letter":"B"},"TEST.017":{"nr":"TEST.017","kast":"Kast B","naam":"Ladefront 1","mpr":"TEST_005","L":"871.0","B":"172.4","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["abs_wit_1mm","abs_wit_1mm","abs_wit_1mm","abs_wit_1mm"],"info":"","netto":"871 x 172.4","letter":"B"},"TEST.018":{"nr":"TEST.018","kast":"Kast B","naam":"Ladefront 2","mpr":"TEST_006","L":"871.0","B":"172.4","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["abs_wit_1mm","abs_wit_1mm","abs_wit_1mm","abs_wit_1mm"],"info":"","netto":"871 x 172.4","letter":"B"},"TEST.019":{"nr":"TEST.019","kast":"Kast B","naam":"Ladefront 3","mpr":"TEST_007","L":"871.0","B":"172.4","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["abs_wit_1mm","abs_wit_1mm","abs_wit_1mm","abs_wit_1mm"],"info":"","netto":"871 x 172.4","letter":"B"},"TEST.020":{"nr":"TEST.020","kast":"Kast B","naam":"Ladefront 4","mpr":"TEST_007","L":"871.0","B":"172.4","mat":"MEL_Wit_18","route":"ZAAG KB DT MONT","nerf":"","nerfset":"","kb":["abs_wit_1mm","abs_wit_1mm","abs_wit_1mm","abs_wit_1mm"],"info":"","netto":"871 x 172.4","letter":"B"},"TEST.021":{"nr":"TEST.021","kast":"Kast lijsten","naam":"Plint","mpr":"","L":"1800.0","B":"100.0","mat":"MEL_Wit_18","route":"ZAAG KB MONT","nerf":"","nerfset":"","kb":["","abs_wit_1mm","",""],"info":"overmaat +50/-5; netto 1800x100","netto":"1800 x 100","letter":"lijsten"},"R0003":{"nr":"R0003","kast":"Restplaat","naam":"Restplaat R0003","mpr":"","L":"425.0","B":"2050.0","mat":"MEL_Wit_18","route":"REK","nerf":"","nerfset":"","kb":["","","",""],"info":"restplaat R0003 naar het rek (425 x 2050, nerf langs 425)","netto":"425 x 2050","letter":""},"R0004":{"nr":"R0004","kast":"Restplaat","naam":"Restplaat R0004","mpr":"","L":"2085.0","B":"2050.0","mat":"Mel_Wit_8","route":"REK","nerf":"","nerfset":"","kb":["","","",""],"info":"restplaat R0004 naar het rek (2085 x 2050, nerf langs 2085)","netto":"2085 x 2050","letter":""}},"lich":[["Kast A","Zijwand L","corpus",50.0,68.0,3443.0,3923.0,100.0,800.2],["Kast A","Zijwand R","corpus",907.0,925.0,3443.0,3923.0,100.0,800.2],["Kast A","Grond","corpus",68.0,907.0,3443.0,3903.0,100.0,118.0],["Kast A","Rug","corpus",60.0,915.0,3903.0,3911.0,100.0,790.2],["Kast A","Kop","corpus",68.0,907.0,3443.0,3923.0,782.2,800.2],["Kast A","Ladebak 1","metaal",81.0,894.0,3445.0,3893.0,118.0,227.4],["Kast A","Ladebak 2","metaal",81.0,894.0,3445.0,3893.0,275.4,402.9],["Kast A","Ladebak 3","metaal",81.0,894.0,3445.0,3893.0,450.9,578.3],["Kast A","Ladebak 4","metaal",81.0,894.0,3445.0,3893.0,626.3,753.7],["Kast A","Ladefront 1","front",52.0,923.0,3423.0,3441.0,100.0,272.4],["Kast A","Ladefront 2","front",52.0,923.0,3423.0,3441.0,275.4,447.9],["Kast A","Ladefront 3","front",52.0,923.0,3423.0,3441.0,450.9,623.3],["Kast A","Ladefront 4","front",52.0,923.0,3423.0,3441.0,626.3,798.7],["Kast A","Voetje","metaal",80.0,120.0,3531.0,3571.0,0.0,100.0],["Kast A","Voetje (1)","metaal",80.0,120.0,3843.0,3883.0,0.0,100.0],["Kast A","Voetje (2)","metaal",855.0,895.0,3531.0,3571.0,0.0,100.0],["Kast A","Voetje (3)","metaal",855.0,895.0,3843.0,3883.0,0.0,100.0],["Kast A","Voetje (4)","metaal",467.5,507.5,3531.0,3571.0,0.0,100.0],["Kast A","Voetje (5)","metaal",467.5,507.5,3843.0,3883.0,0.0,100.0],["Kast A","Paslat L","lijst",0.0,50.0,3423.0,3441.0,100.0,800.2],["Kast A","Paslat retour L","lijst",32.0,50.0,3443.0,3544.0,100.0,800.2],["Kast B","Zijwand L","corpus",925.0,943.0,3443.0,3923.0,100.0,800.2],["Kast B","Zijwand R","corpus",1782.0,1800.0,3443.0,3923.0,100.0,800.2],["Kast B","Grond","corpus",943.0,1782.0,3443.0,3903.0,100.0,118.0],["Kast B","Rug","corpus",935.0,1790.0,3903.0,3911.0,100.0,790.2],["Kast B","Kop","corpus",943.0,1782.0,3443.0,3923.0,782.2,800.2],["Kast B","Ladebak 1","metaal",956.0,1769.0,3445.0,3893.0,118.0,227.4],["Kast B","Ladebak 2","metaal",956.0,1769.0,3445.0,3893.0,275.4,402.9],["Kast B","Ladebak 3","metaal",956.0,1769.0,3445.0,3893.0,450.9,578.3],["Kast B","Ladebak 4","metaal",956.0,1769.0,3445.0,3893.0,626.3,753.7],["Kast B","Ladefront 1","front",927.0,1798.0,3423.0,3441.0,100.0,272.4],["Kast B","Ladefront 2","front",927.0,1798.0,3423.0,3441.0,275.4,447.9],["Kast B","Ladefront 3","front",927.0,1798.0,3423.0,3441.0,450.9,623.3],["Kast B","Ladefront 4","front",927.0,1798.0,3423.0,3441.0,626.3,798.7],["Kast B","Voetje","metaal",955.0,995.0,3531.0,3571.0,0.0,100.0],["Kast B","Voetje (1)","metaal",955.0,995.0,3843.0,3883.0,0.0,100.0],["Kast B","Voetje (2)","metaal",1730.0,1770.0,3531.0,3571.0,0.0,100.0],["Kast B","Voetje (3)","metaal",1730.0,1770.0,3843.0,3883.0,0.0,100.0],["Kast B","Voetje (4)","metaal",1342.5,1382.5,3531.0,3571.0,0.0,100.0],["Kast B","Voetje (5)","metaal",1342.5,1382.5,3843.0,3883.0,0.0,100.0],["Kast lijsten","Plint","lijst",0.0,1800.0,3503.0,3521.0,0.0,100.0]],"app":{"start":"https://www.appsheet.com/start/255e6d3b-7c7c-4071-806a-0947283fe77c","app":"Mermuys_projecten-85661767","view":"Werf_klusjes_Form"}};</script>
+<script>
+// three.js r128: eerst de meegeleverde kopie (../lib/), anders van het internet
+function laad(srcs, klaar) {
+  const s = document.createElement('script'); s.src = srcs[0];
+  s.onload = klaar; s.onerror = () => srcs.length > 1 ? laad(srcs.slice(1), klaar) : klaar();
+  document.body.appendChild(s);
+}
+laad(['../lib/three.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'], () =>
+  laad(['../lib/OrbitControls.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'], start));
+function start() {
+  const $ = id => document.getElementById(id);
+  const S = DATA.stukken, nrs = Object.keys(S).sort();
+  let huidig = null, scene, camera, renderer, controls, meshes = [];
+
+  function kies() {
+    const h = decodeURIComponent(location.hash.slice(1)), h2 = h.replace(/-(?=\d+$)/, '.');
+    return S[h] ? h : (S[h2] ? h2 : nrs[0]);
+  }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+  function toon() {
+    const nr = kies(), s = S[nr]; huidig = s;
+    document.title = 'Mermuys · ' + s.naam + ' · ' + nr;
+    $('proj').innerHTML = 'project ' + esc(DATA.proj) + (DATA.ruimte ? '<br>' + esc(DATA.ruimte) : '');
+    $('letter').textContent = s.letter || '';
+    $('naam').textContent = s.naam;
+    $('sub').textContent = (s.letter ? s.kast : s.kast) + ' · stuk ' + nr;
+    const kb = (s.kb || []).filter(Boolean);
+    const rij = [['Maat (netto)', s.netto || (s.L + ' x ' + s.B)], ['Materiaal', s.mat], ['MPR', s.mpr || 'geen bewerking'],
+                 ['Kantband', kb.length ? kb.length + ' kant(en) · ' + [...new Set(kb)].join(', ') : 'geen'],
+                 ['Nerf', s.nerf ? 'langs ' + s.nerf : ''], ['Nerfset', s.nerfset], ['Scharnieren', s.scharnier], ['Info', s.info]];
+    $('info').innerHTML = rij.filter(r => r[1]).map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('');
+    const route = (s.route || '').split(' ');
+    $('route').innerHTML = ['ZAAG','KB','DT','BOF','LAK','MONT'].map(r => '<span class="' + (route.includes(r) ? 'aan' : '') + '">' + r + '</span>').join('');
+    const zelfde = nrs.filter(n => S[n].kast === s.kast);
+    $('lijst').innerHTML = zelfde.map(n => '<a href="#' + n.replace('.', '-') + '" class="' + (n === nr ? 'dit' : '') + '"><span>' + esc(S[n].naam) + '</span><span>' + n + '</span></a>').join('');
+    $('voet').textContent = 'Mermuys schrijnwerkerij · gegevens van ' + DATA.datum;
+    $('pnr').textContent = DATA.proj;
+    document.querySelectorAll('.knop').forEach(a => {
+      const soort = a.dataset.soort, d = { Project_ID: DATA.proj, Soort_melding: soort, Kast: s.kast };
+      if (soort === 'dit onderdeel') { d.Stuknummer = nr; d.Klus_Omschrijving = s.kast + ' · ' + s.naam + ' (' + nr + '): '; }
+      else if (soort === 'ander onderdeel van deze kast') d.Klus_Omschrijving = s.kast + ': ';
+      else delete d.Kast;
+      const A = DATA.app;
+      if (A && A.start) {
+        a.href = A.start + '#appName=' + encodeURIComponent(A.app) + '&view=' + encodeURIComponent(A.view) +
+                 '&defaults=' + encodeURIComponent(JSON.stringify(d));
+        a.onclick = null; a.target = '_blank'; a.rel = 'noopener';
+      } else {
+        a.removeAttribute('href');
+        a.onclick = () => { $('nietgekoppeld').style.display = 'block'; };
+      }
+    });
+    teken3d();
+  }
+
+  // ---------------- 3D (three.js) ----------------
+  const KLEUR = { corpus: 0xd9d4c7, front: 0xc8a57e, lijst: 0xbfb6a3, metaal: 0x6f6f6f };
+  function init3d() {
+    const el = $('v3d');
+    try { if (!window.THREE) throw 0; renderer = new THREE.WebGLRenderer({ antialias: true }); }
+    catch (e) { el.insertAdjacentHTML('beforeend', '<div class="fout">3D kan op dit toestel niet getoond worden</div>'); return false; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    el.appendChild(renderer.domElement);
+    scene = new THREE.Scene(); scene.background = new THREE.Color(0xecebe6);
+    camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8577, 0.9));
+    const zon = new THREE.DirectionalLight(0xffffff, 0.55); zon.position.set(2, 4, 3); scene.add(zon);
+    controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+    window.addEventListener('resize', maat); maat();
+    (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+    return true;
+  }
+  function maat() {
+    if (!renderer) return;
+    const el = $('v3d'); renderer.setSize(el.clientWidth, el.clientHeight);
+    camera.aspect = el.clientWidth / el.clientHeight; camera.updateProjectionMatrix();
+  }
+  let klaar = null;
+  function teken3d() {
+    if (klaar === null) klaar = init3d();
+    if (!klaar) return;
+    meshes.forEach(m => scene.remove(m)); meshes = [];
+    const s = huidig, kmin = [1e9, 1e9, 1e9], kmax = [-1e9, -1e9, -1e9];
+    let sel = null;
+    DATA.lich.forEach(l => {
+      const [kast, naam, rol, x0, x1, y0, y1, z0, z1] = l;
+      const zelfdeKast = kast === s.kast, dit = zelfdeKast && naam === s.naam;
+      if (!zelfdeKast && rol === 'metaal') return;
+      const g = new THREE.BoxGeometry(Math.max(x1 - x0, 1) / 1000, Math.max(z1 - z0, 1) / 1000, Math.max(y1 - y0, 1) / 1000);
+      const mat = new THREE.MeshLambertMaterial({ color: dit ? 0xe07b24 : KLEUR[rol] || KLEUR.corpus, transparent: !dit && !zelfdeKast,
+                                                   opacity: dit ? 1 : (zelfdeKast ? 1 : 0.18) });
+      const m = new THREE.Mesh(g, mat);
+      m.position.set((x0 + x1) / 2000, (z0 + z1) / 2000, -(y0 + y1) / 2000);
+      scene.add(m); meshes.push(m);
+      if (zelfdeKast || dit) {
+        const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: dit ? 0x7a3a05 : 0x8c877a }));
+        e.position.copy(m.position); scene.add(e); meshes.push(e);
+        [x0 / 1000, z0 / 1000, -y1 / 1000].forEach((v, i) => kmin[i] = Math.min(kmin[i], v));
+        [x1 / 1000, z1 / 1000, -y0 / 1000].forEach((v, i) => kmax[i] = Math.max(kmax[i], v));
+      }
+      if (dit) sel = m;
+    });
+    if (kmin[0] > kmax[0]) { DATA.lich.forEach(l => { [l[3]/1000, l[7]/1000, -l[6]/1000].forEach((v,i)=>kmin[i]=Math.min(kmin[i],v)); [l[4]/1000, l[8]/1000, -l[5]/1000].forEach((v,i)=>kmax[i]=Math.max(kmax[i],v)); }); }
+    const c = kmin.map((v, i) => (v + kmax[i]) / 2), d = Math.max(...kmax.map((v, i) => v - kmin[i]), 0.4);
+    controls.target.set(c[0], c[1], c[2]);
+    camera.position.set(c[0] + d * 0.9, c[1] + d * 0.6, c[2] + d * 1.9);
+    camera.near = d / 100; camera.far = d * 50; camera.updateProjectionMatrix();
+  }
+
+  window.addEventListener('hashchange', () => { toon(); window.scrollTo(0, 0); });
+  toon();
+}
+</script>
+</body>
+</html>
